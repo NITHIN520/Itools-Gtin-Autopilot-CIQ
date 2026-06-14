@@ -1,27 +1,17 @@
+# GitHub Actions CI is disabled — this project runs locally.
+# Tests require GCP IAP cookies and live iTools access,
+# so they cannot run in a CI environment.
+#
+# To run tests locally:
+#   source .venv/bin/activate
+#   pytest python-tests/test_GTIN_adding.py
+
 name: Playwright Tests
 on:
-  push:
-    branches: [ main, master ]
-  pull_request:
-    branches: [ main, master ]
+  workflow_dispatch:  # manual trigger only — disabled on push/PR
 jobs:
-  test:
-    timeout-minutes: 60
+  info:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
-      with:
-        node-version: lts/*
-    - name: Install dependencies
-      run: npm ci
-    - name: Install Playwright Browsers
-      run: npx playwright install --with-deps
-    - name: Run Playwright tests
-      run: npx playwright test
-    - uses: actions/upload-artifact@v4
-      if: ${{ !cancelled() }}
-      with:
-        name: playwright-report
-        path: playwright-report/
-        retention-days: 30
+      - name: Info
+        run: echo "Run tests locally with pytest python-tests/"
