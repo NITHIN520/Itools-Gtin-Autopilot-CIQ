@@ -1,0 +1,31 @@
+# Node
+node_modules/
+package-lock.json
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Sensitive — do NOT commit cookies or auth
+python-tests/config.py
+
+# Mac
+.DS_Store
+
+# Excel data (contains client data)
+data-test.xlsx
+
+# Misc
+*.png
+*.csv
+itool_gtin_audit.csv

@@ -1,0 +1,26 @@
+
+
+Storage JSON : npx playwright codegen --save-storage=auth.json https://itools-prod.ef.uk.com/www/clientView/products
+
+prod : https://itools-prod.ef.uk.com/www/clientView/products
+
+Candidates : https://itools-prod.ef.uk.com/www/clientView/candidates
+
+
+# Activate virtual environment (run this every time you open a new terminal)
+cd /Users/NithinG/Documents/Playwright
+source .venv/bin/activate
+
+# Then run any test:
+pytest python-tests/test_GTIN_adding.py
+pytest python-tests/test_GTIN_removal_1.py
+pytest python-tests/test_GTIN_updation.py
+pytest python-tests/test_GTIN_Irrelevent.py
+pytest python-tests/test_GTIN_removal_Candidates.py
+pytest python-tests/test_example.py
+
+# Run all Python tests at once:
+pytest python-tests/
+
+# Run headed (to see the browser window):
+pytest python-tests/test_GTIN_adding.py --headed
